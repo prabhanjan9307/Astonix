@@ -30,11 +30,21 @@ app.get("/testListing",async(req,res)=>{
     res.render("index.ejs",{allListings});
 });
 
+app.get("/listings/new",(req,res)=>{
+    res.render("new.ejs");
+});
+
 app.get("/listings/:id",async(req,res)=>{
     let {id}=req.params;
     const listing=await Listing.findById(id);
     res.render("show.ejs",{listing});
 });
+
+app.post("/listings",async(req,res)=>{
+    const newListings=new Listings(req.body.listing);
+    await newListings.save();
+    res.redirect("/listings");
+})
 
 app.listen(8080,()=>{
     console.log("Server LISTENING");
